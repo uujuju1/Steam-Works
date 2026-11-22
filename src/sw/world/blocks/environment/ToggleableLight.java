@@ -21,6 +21,7 @@ public class ToggleableLight extends Block {
 		configurable = true;
 		emitLight = true;
 		update = true;
+		targetable = false;
 
 		config(Integer.class, (TogglableLightBuild build, Integer i) -> build.link = i);
 		config(Point2.class, (TogglableLightBuild build, Point2 i) -> build.link = Point2.pack(build.tileX() + i.x, build.tileY() + i.y));
@@ -89,6 +90,11 @@ public class ToggleableLight extends Block {
 		@Override
 		public void drawLight() {
 			if (getLink() != null) Drawf.light(this, lightRadius * getLink().warmup() * getLink().efficiency, lightColor, lightColor.a);
+		}
+
+		@Override
+		public float efficiencyScale() {
+			return Mathf.clamp(getLink() != null ? getLink().efficiency : 0f);
 		}
 
 		public @Nullable Building getLink() {

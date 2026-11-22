@@ -572,6 +572,7 @@ public class SWUnitTypes {
 			omniMovement = false;
 			hidden = true;
 			lifetime = 600f;
+			crashDamageMultiplier = 0f;
 
 			speed = 4f;
 			sizeScl = 6f;
@@ -585,7 +586,30 @@ public class SWUnitTypes {
 			drag = 0f;
 
 			fallEffect = fallEngineEffect = Fx.none;
-			deathExplosionEffect = SWFx.ballDeath;
+			deathExplosionEffect = new MultiEffect(
+				new ParticleEffect() {{
+					colorFrom = Color.black.cpy().a(0.75f);
+					colorTo = Color.clear;
+
+					particles = 12;
+
+					interp = Interp.pow2Out;
+
+					sizeFrom = 8f;
+					sizeTo = 3f;
+
+					length = 40f;
+
+				}}.layer(Layer.effect + 1f),
+				new WaveEffect() {{
+					colorFrom = colorTo = Color.black.cpy().a(0.75f);
+
+					sizeTo = 80f;
+					strokeFrom = 4f;
+
+					interp = Interp.pow2Out;
+				}}.layer(Layer.effect + 1f)
+			);
 			createScorch = false;
 
 			weapons.add(new Weapon() {{
