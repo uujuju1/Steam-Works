@@ -1,5 +1,6 @@
 package sw.world.blocks.defense;
 
+import arc.math.*;
 import arc.util.*;
 import arc.util.io.*;
 import mindustry.entities.*;
@@ -27,6 +28,8 @@ public class SWTurret extends Turret {
 
 	public SWTurret(String name) {
 		super(name);
+
+		outlineIcon = false;
 	}
 
 	@Override
@@ -70,6 +73,9 @@ public class SWTurret extends Turret {
 
 	public class SWTurretBuild extends TurretBuild implements HasSpin {
 		public SpinModule spin;
+
+		// TODO does it need to be written into the save?
+		public float totalProgress = Mathf.random(360f);
 		
 		@Override
 		public Building create(Block block, Team team) {
@@ -142,6 +148,17 @@ public class SWTurret extends Turret {
 		@Override
 		public SpinConfig spinConfig() {
 			return spinConfig;
+		}
+
+		@Override
+		public float totalProgress() {
+			return totalProgress;
+		}
+
+		@Override
+		public void updateTile() {
+			totalProgress += shootWarmup;
+			super.updateTile();
 		}
 
 		@Override

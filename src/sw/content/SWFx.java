@@ -482,6 +482,27 @@ public class SWFx {
       }
     }),
 
+    shootBlaze = new Effect(25 * 8 / 4f, e -> {
+      rand.setSeed(e.id);
+
+      Angles.randLenVectors(e.id + 1, 20, 25f * 8f * 1.5f * e.finpow(), e.rotation, 10f, (x, y) -> {
+        Draw.color(Color.darkGray, Color.gray, Mathf.lerp(rand.random(0f, 1f), rand.random(0f, 1f), e.fin()));
+        Fill.circle(e.x + x, e.y + y, rand.random(2, 4));
+      });
+
+      Draw.blend(Blending.additive);
+      Angles.randLenVectors(e.id, 10, 25f * 8 * e.finpow(), e.rotation, 5f, (x, y) -> {
+        float a = rand.random(0f, 0.75f);
+        Draw.color(Pal.accent, Pal.turretHeat, e.finpow() * (1 - a) + a);
+        temp.set(x, y).rotate(rand.range(10)).scl(rand.random(0.5f, 2f));
+        Fill.circle(e.x + x, e.y + y, rand.random(4, 8));
+
+        Lines.stroke(rand.random(1f, 3f));
+        Lines.lineAngle(e.x + temp.x, e.y + temp.y, temp.angle(), rand.random(4, 8) * e.fout());
+      });
+      Draw.blend();
+    }).layer(Layer.effect + 1f),
+
     skyWorms = new Effect(60f, 96f, e -> {
       rand.setSeed(e.id);
       Draw.color(e.color);
