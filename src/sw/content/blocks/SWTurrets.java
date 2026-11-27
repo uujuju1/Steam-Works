@@ -5,7 +5,6 @@ import arc.graphics.*;
 import arc.graphics.g2d.*;
 import arc.math.*;
 import arc.math.geom.*;
-import arc.struct.*;
 import arc.util.*;
 import mindustry.content.*;
 import mindustry.entities.*;
@@ -936,10 +935,7 @@ public class SWTurrets {
 						growProgress = PartProgress.recoil.curve(Interp.exp10);
 					}}
 				);
-			}
-
-				@Override public void getRegionsToOutline(Block block, Seq<TextureRegion> out) {}
-			};
+			}};
 
 			spinConfig = new SpinConfig() {{
 				resistance = 200f / 600f;
