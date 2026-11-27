@@ -29,7 +29,7 @@ public class SWTechTree {
       root("sw-crafting", engineSmelter, () -> {
         node(cokeOven, () -> {
           node(blastFurnace, with(new OnSector(caustics)), () -> {
-            node(rte, with(new SectorComplete(flarePits)), () -> {});
+            node(rte, with(new OnSector(hangingGardens)), () -> {});
           });
           node(burner, with(new OnSector(bubbles)), () -> {
             node(flareStack, with(new OnSector(flarePits)), () -> {});
@@ -180,7 +180,9 @@ public class SWTechTree {
       root("sw-sectors", crevasse, () -> {
         node(theDelta, () -> {
           node(abandonedMaze, () -> {
-            node(cavern, with(new Research(coreMole)), () -> {});
+            node(cavern, with(new Research(coreMole)), () -> {
+              node(hangingGardens, with(new Research(rig), new Research(oilBoiler), new Produce(Items.thorium)), () -> {});
+            });
           });
           node(liveStorm, with(new Produce(aluminium)), () -> {});
           node(brokenCorridors, with(new Produce(aluminium), new Research(trebuchet)), () -> {

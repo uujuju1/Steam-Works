@@ -487,6 +487,7 @@ public class SWFx {
 
       Angles.randLenVectors(e.id + 1, 20, 25f * 8f * 1.5f * e.finpow(), e.rotation, 10f, (x, y) -> {
         Draw.color(Color.darkGray, Color.gray, Mathf.lerp(rand.random(0f, 1f), rand.random(0f, 1f), e.fin()));
+        Draw.alpha(e.foutpowdown());
         Fill.circle(e.x + x, e.y + y, rand.random(2, 4));
       });
 
@@ -495,7 +496,7 @@ public class SWFx {
         float a = rand.random(0f, 0.75f);
         Draw.color(Pal.accent, Pal.turretHeat, e.finpow() * (1 - a) + a);
         temp.set(x, y).rotate(rand.range(10)).scl(rand.random(0.5f, 2f));
-        Fill.circle(e.x + x, e.y + y, rand.random(4, 8));
+        Fill.circle(e.x + x, e.y + y, rand.random(4, 8) * e.foutpowdown());
 
         Lines.stroke(rand.random(1f, 3f));
         Lines.lineAngle(e.x + temp.x, e.y + temp.y, temp.angle(), rand.random(4, 8) * e.fout());

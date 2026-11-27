@@ -10,11 +10,10 @@ import sw.type.*;
 
 public class SWSectorPresets {
 	public static SectorPreset
-		crevasse, theDelta,
-		brokenCorridors, caustics,
-		liveStorm, bayOfEmbers,
-		bubbles, flarePits,
-		abandonedMaze, cavern;
+		bubbles,
+		crevasse, theDelta, brokenCorridors, abandonedMaze,
+		caustics, liveStorm, bayOfEmbers, cavern,
+		flarePits, hangingGardens;
 
 	public static void load() {
 		crevasse = new PositionSectorPreset("crevasse", SWPlanets.wendi, 0) {{
@@ -68,7 +67,7 @@ public class SWSectorPresets {
 			y = 200;
 			width = height = 300;
 			icon = () -> Icon.modeSurvival;
-			landMusic = SWMusics.passadoEsquecido;
+			landMusic = SWMusics.lazaro;
 			
 			rules = r -> {
 				r.cleanupDeadTeams = false;
@@ -140,6 +139,19 @@ public class SWSectorPresets {
 			landMusic = SWMusics.terlahirKembali;
 
 			core = (CoreBlock) SWStorage.coreScaffold;
+		}};
+
+		hangingGardens = new PositionSectorPreset("hanging-gardens", SWPlanets.wendi, 10) {{
+			x = -500f;
+			y = 500f;
+			width = height = 400;
+			icon = () -> Icon.powerOld;
+
+			rules = r -> {
+				r.env = Env.terrestrial | Env.oxygen | Env.groundOil;
+			};
+
+			landMusic = SWMusics.lazaro;
 		}};
 	}
 }

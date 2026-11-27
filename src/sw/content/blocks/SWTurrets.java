@@ -515,10 +515,13 @@ public class SWTurrets {
 			rotateSpeed = 2.5f;
 			maxAmmo = 30;
 
+			loopSound = Sounds.loopCombustion;
+			loopSoundVolume = 1f;
+
 			minWarmup = 0.8f;
 			linearWarmup = true;
 			shootWarmupSpeed = 0.8f / 60f;
-
+			shootSound = Sounds.shootFlame;
 			shoot = new ShootSummon() {{
 				shots = 6;
 				shotDelay = 5;
