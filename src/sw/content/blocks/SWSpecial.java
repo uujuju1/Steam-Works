@@ -57,7 +57,7 @@ public class SWSpecial {
 			};
 		}};
 
-		steamInlet = new SWGenericCrafter("steam-inlet") {{
+		steamInlet = new EnvironmentCrafter("steam-inlet") {{
 			requirements(Category.crafting, BuildVisibility.editorOnly, with());
 			size = 3;
 			rotate = true;
@@ -66,8 +66,9 @@ public class SWSpecial {
 
 			consumeLiquid(SWLiquids.steam, 100 / 60f);
 
-			updateEffectSpread = 0;
-			updateEffect = new MultiEffect(
+			rotateCraftEffect = true;
+			craftTime = 5f;
+			craftEffect = new MultiEffect(
 				new WrapEffect(SWFx.evaporate, Color.white, 8f),
 
 				new ParticlePillarEffect() {{
@@ -102,12 +103,7 @@ public class SWSpecial {
 				new DrawRotated(),
 				new DrawLight(Color.valueOf("6367BF7f"), 20f * 8f)
 			);
-		}
-			@Override
-			public boolean canBreak(Tile tile) {
-				return buildVisibility.visible();
-			}
-		};
+		}};
 
 		toggleableLight = new ToggleableLight("toggleable-light") {{
 			lightColor = Pal.lancerLaser.cpy().a(0.5f);

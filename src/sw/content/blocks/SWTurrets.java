@@ -5,7 +5,6 @@ import arc.graphics.*;
 import arc.graphics.g2d.*;
 import arc.math.*;
 import arc.math.geom.*;
-import arc.struct.*;
 import arc.util.*;
 import mindustry.content.*;
 import mindustry.entities.*;
@@ -17,15 +16,13 @@ import mindustry.gen.*;
 import mindustry.graphics.*;
 import mindustry.type.*;
 import mindustry.world.*;
-import mindustry.world.blocks.defense.turrets.*;
-import mindustry.world.draw.*;
 import sw.content.*;
 import sw.entities.part.*;
 import sw.gen.*;
+import sw.graphics.*;
 import sw.world.blocks.defense.*;
 import sw.world.consumers.*;
 import sw.world.draw.*;
-import sw.world.interfaces.*;
 import sw.world.meta.*;
 
 import static mindustry.type.ItemStack.*;
@@ -34,7 +31,7 @@ public class SWTurrets {
 	public static Block
 		imber, trebuchet,
 		rainfall, anchor,
-		push, thermikos,
+		blaze, push, thermikos,
 		flurry;
 
 	public static void load() {
@@ -55,11 +52,9 @@ public class SWTurrets {
 			range = 160f;
 			maxAmmo = 5;
 
-			outlineIcon = false;
-
 			bulletsChangeTargeting = true;
 
-			drawer = new DrawTurret() {{
+			drawer = new DrawSWTurret() {{
 				parts.add(
 					new RegionPart("-floor") {{
 						under = true;
@@ -91,10 +86,7 @@ public class SWTurrets {
 						);
 					}}
 				);
-			}
-				// ANUKE WHY DID YOU MAKE ME DO THIS
-				@Override public void getRegionsToOutline(Block block, Seq<TextureRegion> out) {}
-			};
+			}};
 
 			cooldownTime = 60f;
 			shoot = new ShootPattern() {{
@@ -214,11 +206,7 @@ public class SWTurrets {
 			reload = 10f;
 			range = 160f;
 			
-			outlineIcon = false;
-			
-			drawer = new DrawTurret() {
-				@Override public void getRegionsToOutline(Block block, Seq<TextureRegion> out) {}
-			{
+			drawer = new DrawSWTurret() {{
 				parts.add(new RegionPart("-side") {{
 					mirror = true;
 					under = true;
@@ -408,7 +396,7 @@ public class SWTurrets {
 			shootSound = Sounds.stepWater;
 			shootSoundVolume = 0.2f;
 
-			drawer = new DrawTurret("torque-base-") {{
+			drawer = new DrawSWTurret("torque-base-") {{
 				parts.add(
 					new RegionPart("-pipe") {{
 						mirror = true;
@@ -432,9 +420,7 @@ public class SWTurrets {
 						progress = DrawPart.PartProgress.recoil.curve(Interp.circle);
 					}}
 				);
-			}
-				@Override public void getRegionsToOutline(Block block, Seq<TextureRegion> out) {}
-			};
+			}};
 
 			spinConfig = new SpinConfig() {{
 				resistance = 30f / 600f;
@@ -459,8 +445,6 @@ public class SWTurrets {
 			scaledHealth = 150f;
 			range = 30f * 8f;
 			rotateSpeed = 2.5f;
-
-			outlineIcon = false;
 
 			reload = 120f;
 
@@ -492,7 +476,7 @@ public class SWTurrets {
 				efficiencyScale = s -> Mathf.map(s, 80f / 10f, 100f / 10f, 1f, 1.5f);
 			}});
 
-			drawer = new DrawTurret("torque-base-") {{
+			drawer = new DrawSWTurret("torque-base-") {{
 				parts.add(new RegionPart("-gear") {{
 					clampProgress = false;
 					layerOffset = -0.001f;
@@ -501,9 +485,7 @@ public class SWTurrets {
 
 					progress = p -> p.rotation;
 				}});
-			}
-				@Override public void getRegionsToOutline(Block block, Seq<TextureRegion> out) {}
-			};
+			}};
 
 			spinConfig = new SpinConfig() {{
 				resistance = 5f / 600f;
@@ -517,6 +499,163 @@ public class SWTurrets {
 			}};
 		}};
 
+		blaze = new SWItemTurret("blaze") {{
+			requirements(Category.turret, with(
+				SWItems.verdigris, 250,
+				SWItems.bloom, 100,
+				SWItems.iron, 150,
+				Items.silicon, 180,
+				Items.graphite, 175
+			));
+			size = 3;
+			scaledHealth = 150f;
+			range = 25f * 8f;
+			reload = 30;
+			rotateSpeed = 2.5f;
+			maxAmmo = 30;
+
+			loopSound = Sounds.loopCombustion;
+			loopSoundVolume = 1f;
+
+			minWarmup = 0.8f;
+			linearWarmup = true;
+			shootWarmupSpeed = 0.8f / 60f;
+			shootSound = Sounds.shootFlame;
+			shoot = new ShootSummon() {{
+				shots = 6;
+				shotDelay = 5;
+
+				spread = 20;
+			}};
+			shootY = 2;
+			shootEffect = SWFx.shootBlaze;
+			smokeEffect = Fx.none;
+			ammo(
+				SWItems.coke, new BulletType(4f, 25) {{
+					lifetime = 25f * 8f / 4f;
+					ammoMultiplier = 6f;
+
+					hitSize = 4;
+					pierce = true;
+
+					status = StatusEffects.burning;
+					statusDuration = 180f;
+
+					trailEffect = Fx.disperseTrail;
+					trailInterval = 1f;
+					trailRotation = true;
+
+					hitSound = Sounds.shootFlame;
+					hitEffect = Fx.hitBulletBig;
+					despawnHit = true;
+				}}
+//				SWItems.thermite, new BasicBulletType(4, 125) {{
+//					width = 8f;
+//					height = 16f;
+//					shrinkY = 0f;
+//
+//					lifetime = 60;
+//					drag = 0.02f;
+//					ammoMultiplier = 1f;
+//
+//					status = StatusEffects.melting;
+//					statusDuration = 180f;
+//
+//					trailEffect = Fx.disperseTrail;
+//					trailInterval = 5f;
+//					trailRotation = true;
+//
+//					hitSound = Sounds.shootFlame;
+//					hitEffect = Fx.hitBulletBig;
+//					despawnHit = true;
+//
+//					intervalBullets = 3;
+//					intervalRandomSpread = 90f;
+//					bulletInterval = 5f;
+//					intervalBullet = new BasicBulletType(2, 5, "casing") {{
+//						width = 2f;
+//						height = 4f;
+//						shrinkY = 0f;
+//
+//						frontColor = Pal.accentBack;
+//
+//						layer = Layer.block + 0.01f;
+//
+//						lifetime = 8f;
+//
+//						pierce = true;
+//
+//						status = StatusEffects.melting;
+//						statusDuration = 60f;
+//
+//						hitSound = Sounds.shootFlame;
+//						hitEffect = Fx.hitBulletBig;
+//						despawnHit = true;
+//					}};
+//				}}
+			);
+			consume(new ConsumeLiquidBoosters() {{
+				amount = 20f / 60f;
+				boosters.put(Liquids.water, 2);
+				boosters.put(SWLiquids.steam, 4);
+			}}).boost();
+			consume(new ConsumeSpin() {{
+				minSpeed = 20f / 10f;
+				maxSpeed = 30f / 10f;
+
+				efficiencyScale = Interp.one;
+			}});
+
+			drawer = new DrawSWTurret("torque-base-") {{
+				for (int i : Mathf.signs) {
+					parts.add(
+						new RegionPart("-mill") {{
+							clampProgress = false;
+							under = true;
+
+							x = 4f * i;
+							y = 4.5f;
+							rotation = 90f;
+
+							moves.add(new PartMove(
+								params -> Mathf.mod(-params.rotation, 360f) + Mathf.mod(params.rotation + DrawParts.totalProgress.get(params) * -6f * i, 90f),
+								0, 0,
+								1f
+							));
+						}},
+						new RegionPart("-mill") {{
+							clampProgress = false;
+							under = true;
+
+							x = 4f * i;
+							y = 4.5f;
+
+							color = SWPal.whiteClear;
+							colorTo = Color.white;
+
+							progress = params -> Mathf.mod(params.rotation + DrawParts.totalProgress.get(params) * -6f * i, 90f) / 90f;
+
+							moves.add(new PartMove(
+								params -> Mathf.mod(-params.rotation, 360f) + Mathf.mod(params.rotation + DrawParts.totalProgress.get(params) * -6f * i, 90f),
+								0, 0,
+								1f
+							));
+						}}
+					);
+				}
+			}};
+
+			spinConfig = new SpinConfig() {{
+				resistance = 20f / 600f;
+
+				allowedEdges = new int[][] {
+					new int[] {0, 3, 6, 9},
+					new int[] {3, 6, 9, 0},
+					new int[] {6, 9, 0, 3},
+					new int[] {9, 0, 3, 6}
+				};
+			}};
+		}};
 		push = new ConsumeTurret("push") {{
 			requirements(Category.turret, with(
 				SWItems.aluminium, 100,
@@ -533,12 +672,10 @@ public class SWTurrets {
 			linearWarmup = true;
 			minWarmup = 0.95f;
 
-			outlineIcon = false;
-
 			consumeItem(Items.silicon, 1);
 			consumeLiquid(Liquids.ozone, 1f / 60f);
 
-			drawer = new DrawTurret() {{
+			drawer = new DrawSWTurret() {{
 				parts.addAll(
 					new RegionPart("-front") {{
 						mirror = true;
@@ -564,9 +701,7 @@ public class SWTurrets {
 						moves.add(new PartMove(PartProgress.reload.curve(Interp.pow5).mul(PartProgress.warmup), 0.25f, -1f, 0, 0, -5));
 					}}
 				);
-			}
-				@Override public void getRegionsToOutline(Block block, Seq<TextureRegion> out) {}
-			};
+			}};
 
 			shootSound = Sounds.blockExplodeExplosiveAlt;
 
@@ -616,8 +751,6 @@ public class SWTurrets {
 			recoil = 2f;
 			rotateSpeed = 1f;
 
-			outlineIcon = false;
-
 			fullOverride = "sw-thermikos-full";
 
 			shake = 3f;
@@ -638,7 +771,7 @@ public class SWTurrets {
 				efficiencyScale = Interp.one;
 			}});
 
-			drawer = new DrawTurret("torque-base-") {{
+			drawer = new DrawSWTurret("torque-base-") {{
 				parts.add(
 					new RegionPart("-wheel-outline") {{
 						under = true;
@@ -673,55 +806,7 @@ public class SWTurrets {
 						progress = PartProgress.heat.curve(Interp.bounceIn);
 					}}
 				);
-			}
-				@Override
-				public void draw(Building build) {
-					Turret turret = (Turret)build.block;
-					TurretBuild tb = (TurretBuild)build;
-
-					Draw.rect(base, build.x, build.y);
-					Draw.color();
-
-					Draw.z(shadowLayer);
-
-					Drawf.shadow(preview, build.x + tb.recoilOffset.x - turret.elevation, build.y + tb.recoilOffset.y - turret.elevation, tb.drawrot());
-
-					Draw.z(turretLayer);
-
-					drawTurret(turret, tb);
-					drawHeat(turret, tb);
-
-					if(parts.size > 0){
-						if(outline.found()){
-							//draw outline under everything when parts are involved
-							Draw.z(turretLayer - 0.01f);
-							Draw.rect(outline, build.x + tb.recoilOffset.x, build.y + tb.recoilOffset.y, tb.drawrot());
-							Draw.z(turretLayer);
-						}
-
-						float progress = tb.progress();
-
-						//TODO no smooth reload
-						DrawParts.BlockParams params = (DrawParts.BlockParams) DrawParts.params.set(build.warmup(), 1f - progress, 1f - progress, tb.heat, tb.curRecoil, tb.charge, tb.x + tb.recoilOffset.x, tb.y + tb.recoilOffset.y, tb.rotation);
-
-						params.warmup = build.warmup();
-						params.progress = build.progress();
-						params.totalProgress = build.totalProgress();
-						params.efficiency = build.efficiency;
-
-						params.spin = build instanceof HasSpin spin && spin.spin() != null ? spin.getRotation() : 0f;
-						params.ratio = build instanceof HasSpin spin && spin.spin() != null ? spin.getRatio() : 1f;
-						params.speed = build instanceof HasSpin spin && spin.spin() != null ? spin.getSpeed() : 1f;
-
-						for(var part : parts){
-							params.setRecoil(part.recoilIndex >= 0 && tb.curRecoils != null ? tb.curRecoils[part.recoilIndex] : tb.curRecoil);
-							part.draw(params);
-						}
-					}
-				}
-
-				@Override public void getRegionsToOutline(Block block, Seq<TextureRegion> out) {}
-			};
+			}};
 
 			shootType = new ArtilleryBulletType(4f, 100f) {{
 				splashDamage = 300f;
@@ -778,8 +863,6 @@ public class SWTurrets {
 			rotateSpeed = 1f;
 
 			scaledHealth = 100f;
-
-			outlineIcon = false;
 
 			itemCapacity = 20;
 
@@ -840,7 +923,7 @@ public class SWTurrets {
 
 			shoot.firstShotDelay = 60f;
 
-			drawer = new DrawTurret("torque-base-") {{
+			drawer = new DrawSWTurret("torque-base-") {{
 				parts.add(
 					new RegionPart("-rod") {{
 						under = true;
@@ -852,10 +935,7 @@ public class SWTurrets {
 						growProgress = PartProgress.recoil.curve(Interp.exp10);
 					}}
 				);
-			}
-
-				@Override public void getRegionsToOutline(Block block, Seq<TextureRegion> out) {}
-			};
+			}};
 
 			spinConfig = new SpinConfig() {{
 				resistance = 200f / 600f;

@@ -6,9 +6,9 @@ import arc.util.*;
 import mindustry.*;
 import mindustry.entities.part.*;
 import mindustry.world.blocks.defense.turrets.*;
-import mindustry.world.draw.*;
 import sw.tools.GeneratedAtlas.*;
 import sw.tools.*;
+import sw.world.draw.*;
 
 public class BlockProcessor implements SpriteProcessor {
 	final Seq<TextureRegion> tmp = new Seq<>();
@@ -66,7 +66,7 @@ public class BlockProcessor implements SpriteProcessor {
 	private void processTurret(Turret turret) {
 		turret.drawer.getRegionsToOutline(turret, tmp);
 		// make sure to only generate sprites to those drawers that i hardcode to not generate outline because anuke.
-		if (turret.region.found() && turret.drawer instanceof DrawTurret drawer && tmp.isEmpty()) {
+		if (turret.region.found() && turret.drawer instanceof DrawSWTurret drawer && tmp.isEmpty()) {
 			drawer.outline = new GeneratedRegion(
 				turret.name + "-outline",
 				outline(Tools.atlas.castRegion(turret.region).pixmap(), turret.outlineRadius, turret.outlineColor),

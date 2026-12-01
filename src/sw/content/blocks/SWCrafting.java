@@ -500,7 +500,7 @@ public class SWCrafting {
 
 			rotateCraftEffect = true;
 			craftSound = Sounds.payloadDrop3;
-			craftTime = 60f;
+			craftTime = 180f;
 			craftEffect = new MultiEffect(
 				new ParticlePillarEffect() {{
 					color1 = Color.white;
@@ -517,7 +517,7 @@ public class SWCrafting {
 					heightInterp = Interp.pow2Out;
 					sizeInterp = Interp.one;
 
-					lifetime = 90f;
+					lifetime = 270f;
 				}},
 				new ParticlePillarEffect() {{
 					color1 = Color.white;
@@ -534,7 +534,7 @@ public class SWCrafting {
 					heightInterp = Interp.pow2Out;
 					sizeInterp = Interp.one;
 
-					lifetime = 90f;
+					lifetime = 270f;
 				}},
 				new ParticlePillarEffect() {{
 					color1 = Color.white;
@@ -551,7 +551,7 @@ public class SWCrafting {
 					heightInterp = Interp.pow2Out;
 					sizeInterp = Interp.one;
 
-					lifetime = 90f;
+					lifetime = 270f;
 				}}
 			);
 			consumeLiquids(LiquidStack.with(
@@ -860,6 +860,13 @@ public class SWCrafting {
 				Items.silicon, 200,
 				Items.thorium, 300
 			));
+			researchCost = with(
+				SWItems.bloom, 2500,
+				SWItems.iron, 4000,
+				SWItems.aluminium, 5000,
+				Items.silicon, 2000,
+				Items.thorium, 300
+			);
 			size = 5;
 
 			ambientSound = Sounds.loopThoriumReactor;
@@ -1282,7 +1289,7 @@ public class SWCrafting {
 						xScl = yScl = 64f / 160f;
 						growX = growY = 96f / 160f;
 
-						progress = p -> ModSettings.scaleBalloonOpacity(Mathf.clamp(Core.camera.position.dst(p.x, p.y) / (20f * (xScl + growProgress.get(p) * growX))));
+						progress = p -> ModSettings.scaleOpacity(Mathf.clamp(Core.camera.position.dst(p.x, p.y) / (20f * (xScl + growProgress.get(p) * growX))));
 						growProgress = p -> (Mathf.absin(DrawParts.totalProgress.get(p), 20f, 0.1f) + 0.9f) * DrawParts.warmup.curve(Interp.pow5Out).get(p);
 
 						moves.add(new DrawPart.PartMove(
