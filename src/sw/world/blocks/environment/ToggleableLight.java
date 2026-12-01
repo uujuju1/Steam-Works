@@ -22,6 +22,7 @@ public class ToggleableLight extends Block {
 		emitLight = true;
 		update = true;
 		targetable = false;
+		allowedInPayloads = false;
 
 		config(Integer.class, (TogglableLightBuild build, Integer i) -> build.link = i);
 		config(Point2.class, (TogglableLightBuild build, Point2 i) -> build.link = Point2.pack(build.tileX() + i.x, build.tileY() + i.y));
@@ -119,6 +120,11 @@ public class ToggleableLight extends Block {
 			super.read(read, revision);
 
 			link = read.i();
+		}
+
+		@Override
+		public boolean shouldShowConfigure(Player player) {
+			return accessible();
 		}
 
 		@Override

@@ -860,6 +860,13 @@ public class SWCrafting {
 				Items.silicon, 200,
 				Items.thorium, 300
 			));
+			researchCost = with(
+				SWItems.bloom, 2500,
+				SWItems.iron, 4000,
+				SWItems.aluminium, 5000,
+				Items.silicon, 2000,
+				Items.thorium, 300
+			);
 			size = 5;
 
 			ambientSound = Sounds.loopThoriumReactor;

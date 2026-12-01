@@ -33,7 +33,7 @@ public class SWTechTree {
           });
           node(burner, with(new OnSector(bubbles)), () -> {
             node(flareStack, with(new OnSector(flarePits)), () -> {});
-            node(compressor, with(new Produce(slurry), new NonUnlockable()), () -> {});
+            node(compressor, with(new Produce(slurry), new OnSector(hangingGardens)), () -> {});
           });
         });
         node(waterBallMill, with(new Produce(Liquids.water), new OnSector(abandonedMaze)), () -> {
@@ -55,11 +55,12 @@ public class SWTechTree {
       root("sw-defense", imber, with(new Produce(coke)), () -> {
         node(trebuchet, with(new OrObjective(new OnSector(cavern), new OnSector(liveStorm))), () -> {
           node(thermikos, () -> {
-            node(rainfall, with(new SectorComplete(bubbles)), () -> node(anchor, with(new OnSector(flarePits)), () -> {}));
+            node(rainfall, with(new SectorComplete(bubbles)), () -> {});
+            node(blaze, with(new SectorComplete(hangingGardens)), () -> {});
             node(flurry, with(new NonUnlockable()), () -> {});
           });
         });
-        node(push, with(new OnSector(liveStorm)), () -> {});
+        node(push, with(new OnSector(liveStorm)), () -> node(anchor, with(new OnSector(flarePits)), () -> {}));
         node(ironWall, with(new OnSector(theDelta)), () -> {
           node(ironWallLarge);
           node(bloomWall, () -> node(bloomWallLarge));
@@ -127,10 +128,10 @@ public class SWTechTree {
       // region production
       root("sw-production", mechanicalBore, () -> {
         node(hydraulicDrill, () -> {
-          node(mechanicalFracker, () -> {});
-          node(auger, () -> {
-            node(quarry, with(new NonUnlockable()), () -> {});
-          });
+          node(mechanicalFracker, () -> node(auger, () -> {
+            node(quarry, with(new SectorComplete(hangingGardens)), () -> {});
+          }));
+          node(bagger, with(new SectorComplete(flarePits)), () -> {});
         });
         node(liquidCollector, () -> {
           node(artesianWell, with(new Produce(solvent)), () -> {

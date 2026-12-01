@@ -149,9 +149,12 @@ public class SWSectorPresets {
 
 			rules = r -> {
 				r.env = Env.terrestrial | Env.oxygen | Env.groundOil;
+				r.worldProcessorPlayerLink = true;
 			};
 
 			landMusic = SWMusics.lazaro;
+
+			core = (CoreBlock) SWStorage.coreMole;
 		}};
 	}
 }
