@@ -74,6 +74,7 @@ public class SWPayloadLoader extends PayloadBlock {
 			spinConfig.init(this);
 
 			spinConfig.hasStaticTorque = false;
+			spinConfig.hasStaticFriction = false;
 		}
 	}
 	

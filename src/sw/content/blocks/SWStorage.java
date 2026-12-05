@@ -79,6 +79,7 @@ public class SWStorage {
 			maxWindup = 3000f;
 			speed = 50f / 10f;
 			outputForce = 200f / 600f;
+			efficiencyScale = 0.25f;
 
 			drawer = new DrawMulti(
 				new DrawRegion() {{
@@ -106,6 +107,7 @@ public class SWStorage {
 			);
 
 			spinConfig = new SpinConfig() {{
+				resistance = 45f / 600f;
 				allowedEdges = new int[][] {
 					new int[]{},
 					new int[]{},

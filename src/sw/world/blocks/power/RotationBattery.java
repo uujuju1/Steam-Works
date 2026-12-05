@@ -26,11 +26,6 @@ public class RotationBattery extends AxleBlock {
 
 	public class RotationBatteryBuild extends AxleBlockBuild {
 		public float wind;
-
-		// TODO maybe?
-//		@Override public float getResistance() {
-//			return super.getResistance() * Mathf.pow(resistanceMagnitude, wind/resistanceScale);
-//		}
 		
 		@Override public float progress() {
 			return wind / maxWindup;
