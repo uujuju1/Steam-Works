@@ -535,64 +535,21 @@ public class SWTurrets {
 					lifetime = 25f * 8f / 4f;
 					ammoMultiplier = 6f;
 
-					hitSize = 4;
+					hitSize = 8;
 					pierce = true;
 
 					status = StatusEffects.burning;
 					statusDuration = 180f;
 
-					trailEffect = Fx.disperseTrail;
-					trailInterval = 1f;
-					trailRotation = true;
+//					trailEffect = Fx.disperseTrail;
+//					trailInterval = 1f;
+//					trailRotation = true;
 
 					hitSound = Sounds.shootFlame;
-					hitEffect = Fx.hitBulletBig;
+					hitEffect = Fx.none;
+//					hitEffect = Fx.hitBulletBig;
 					despawnHit = true;
 				}}
-//				SWItems.thermite, new BasicBulletType(4, 125) {{
-//					width = 8f;
-//					height = 16f;
-//					shrinkY = 0f;
-//
-//					lifetime = 60;
-//					drag = 0.02f;
-//					ammoMultiplier = 1f;
-//
-//					status = StatusEffects.melting;
-//					statusDuration = 180f;
-//
-//					trailEffect = Fx.disperseTrail;
-//					trailInterval = 5f;
-//					trailRotation = true;
-//
-//					hitSound = Sounds.shootFlame;
-//					hitEffect = Fx.hitBulletBig;
-//					despawnHit = true;
-//
-//					intervalBullets = 3;
-//					intervalRandomSpread = 90f;
-//					bulletInterval = 5f;
-//					intervalBullet = new BasicBulletType(2, 5, "casing") {{
-//						width = 2f;
-//						height = 4f;
-//						shrinkY = 0f;
-//
-//						frontColor = Pal.accentBack;
-//
-//						layer = Layer.block + 0.01f;
-//
-//						lifetime = 8f;
-//
-//						pierce = true;
-//
-//						status = StatusEffects.melting;
-//						statusDuration = 60f;
-//
-//						hitSound = Sounds.shootFlame;
-//						hitEffect = Fx.hitBulletBig;
-//						despawnHit = true;
-//					}};
-//				}}
 			);
 			consume(new ConsumeLiquidBoosters() {{
 				amount = 20f / 60f;

@@ -19,7 +19,9 @@ import mindustry.type.weapons.*;
 import sw.*;
 import sw.ai.*;
 import sw.entities.bullet.*;
+import sw.entities.part.*;
 import sw.gen.*;
+import sw.graphics.*;
 import sw.type.*;
 import sw.type.units.*;
 
@@ -27,7 +29,7 @@ public class SWUnitTypes {
   public static UnitType
 		soar, volare,
 		ballistra,
-		wisp,
+		wisp, tempest,
 		ballLightning, shade,
 
 	  lambda, rho, psi;
@@ -215,7 +217,7 @@ public class SWUnitTypes {
 		//endregion
 
 		ballistra = new SWUnitType("ballistra") {{
-			health = 850;
+			health = 1500;
 			speed = 0.7f;
 			rotateSpeed = 2f;
 			hitSize = 20f;
@@ -516,6 +518,111 @@ public class SWUnitTypes {
 				}};
 			}});
 	  }};
+
+		tempest = new SWUnitType("tempest") {{
+			health = 1000;
+			speed = 2f;
+			accel = drag = 0.05f;
+			rotateSpeed = 3f;
+			armor = 15;
+			hitSize = 12;
+
+			range = 200f;
+			maxRange = 160f;
+			engineSize = 0;
+			useEngineElevation = false;
+
+			outlineLayerOffset = -0.002f;
+
+			engines.add(new LinearEngine(0f, -5f, 3.5f, 8f, 10f, 270f));
+			setEnginesMirror(new LinearEngine(5.5f + Mathf.sqrt(5f) * 6.5f / 4f / 2f / Mathf.sqrt(5f) * 2f, -2.25f + Mathf.sqrt(5f) * 6.5f / 4f / 2f / Mathf.sqrt(5f), Mathf.sqrt(5f) * 6.5f / 4f, 10f, 12f, 270f + 26.6f));
+
+			for (int i : Mathf.signs) {
+				parts.add(
+					new RegionPart("-mill") {{
+						clampProgress = false;
+						layerOffset = -0.001f;
+
+						x = 4f * i;
+						y = 1f;
+						rotation = 90f;
+
+						moves.add(new PartMove(
+							params -> Mathf.mod(-params.rotation, 360f) + Mathf.mod(params.rotation - PartProgress.time.get(params) * i, 90f),
+							0, 0,
+							1f
+						));
+					}},
+					new RegionPart("-mill") {{
+						clampProgress = false;
+						layerOffset = -0.001f;
+
+						x = 4f * i;
+						y = 1f;
+
+						color = SWPal.whiteClear;
+						colorTo = Color.white;
+
+						progress = params -> Mathf.mod(params.rotation - PartProgress.time.get(params) * i, 90f) / 90f;
+
+						moves.add(new PartMove(
+							params -> Mathf.mod(-params.rotation, 360f) + Mathf.mod(params.rotation - PartProgress.time.get(params) * i, 90f),
+							0, 0,
+							1f
+						));
+					}}
+				);
+			}
+
+			weapons.add(new Weapon() {{
+				mirror = false;
+				x = y = 0f;
+				reload = 30;
+				recoil = 0f;
+
+				shootSound = Sounds.shootFlame;
+				shoot = new ShootSummon() {{
+					shots = 6;
+					shotDelay = 5;
+
+					radius = 6f;
+					spread = 45f;
+				}
+					// iirc there is no spawning it in a non-random circle offset
+					@Override
+					public void shoot(int totalShots, BulletHandler handler, @Nullable Runnable barrelIncrementer){
+						for(int i = 0; i < shots; i++){
+							Tmp.v1.trns(90f + Mathf.range(spread), radius);
+
+							handler.shoot(x + Tmp.v1.x, y + Tmp.v1.y, Tmp.v1.angle() - 90f, firstShotDelay + shotDelay * i);
+						}
+					}
+				};
+				shootY = 2;
+				bullet = new BulletType(4f, 5) {{
+					lifetime = 200f / 4f;
+					ammoMultiplier = 6f;
+
+					hitSize = 8;
+					pierce = true;
+					pierceBuilding = true;
+
+					status = StatusEffects.burning;
+					statusDuration = 180f;
+
+					trailEffect = Fx.disperseTrail;
+					trailColor = Pal.accent;
+					trailInterval = 1f;
+					trailRotation = true;
+
+					hitSound = Sounds.shootFlame;
+					hitEffect = Fx.hitBulletBig;
+					shootEffect = SWFx.shootTempest;
+					smokeEffect = Fx.none;
+					despawnHit = true;
+				}};
+			}});
+		}};
 
 		ballLightning = new BallUnitType("ball-lightning") {{
 			controller = u -> new RandomAI();

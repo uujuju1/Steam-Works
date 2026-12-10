@@ -12,6 +12,7 @@ public class EntityMaps {
 		registerUnit("sw-soar", CopterUnit::new);
 		registerUnit("sw-volare", CopterUnit::new);
 		registerUnit("sw-wisp", UnitEntity::create);
+		registerUnit("sw-wisp", ElevationMoveUnit::create);
 		registerUnit("sw-ballistra", TankUnit::create);
 		registerEntity(LambdaUnit.class, LambdaUnit::new);
 		registerUnit("sw-lambda", LambdaUnit::new);
