@@ -178,6 +178,16 @@ public class SWUnits {
 						with(SWItems.aluminium, 25), new Vec2(6, 0),
 						with(Items.silicon, 10), new Vec2(-2, 2)
 					);
+				}},
+				new MechanicalAssemblerPlan() {{
+					unit = SWUnitTypes.ballistra;
+					stepTime = 25f * 60f;
+					steps.putAll(
+						with(SWItems.iron, 40), new Vec2(-2, 2),
+						with(SWItems.coke, 55), new Vec2(6, 0),
+						with(SWItems.bloom, 30), new Vec2(0, -4),
+						with(SWItems.aluminium, 25), new Vec2(6, 0)
+					);
 				}}
 			);
 
