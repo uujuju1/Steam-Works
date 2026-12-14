@@ -18,6 +18,7 @@ import mindustry.input.*;
 import mindustry.ui.*;
 import mindustry.world.*;
 import mindustry.world.meta.*;
+import sw.graphics.*;
 import sw.world.graph.*;
 import sw.world.interfaces.*;
 
@@ -59,82 +60,82 @@ public class AxleBridge extends AxleBlock {
 		Placement.calculateNodes(points, this, rotation, (point, other) -> Mathf.dst(point.x, point.y, other.x, other.y) * 8f <= range);
 	}
 	
-	public void drawBelt(float x, float y, float x2, float y2, float radius, float radius2, float spin) {
-		float angle = Angles.angle(x, y, x2, y2);
-		float dst = Tmp.v1.trns(angle + 90f, radius).add(x, y).dst(Tmp.v2.trns(angle + 90f, radius2).add(x2, y2));
-		float rad = Mathf.PI * radius;
-		float rad2 = Mathf.PI * radius2;
-		
-		var mxcol = Draw.getMixColor();
-		
-		Lines.stroke(stroke * 3, Tmp.c1.set(outlineColor).lerp(mxcol, mxcol.a));
-		Lines.arc(x, y, radius, 0.52f, angle + 90);
-		Lines.arc(x2, y2, radius2, 0.52f, angle - 90);
-		for(int i : Mathf.signs) {
-			Lines.line(
-				x + Angles.trnsx(angle + 3 + 90 * i, radius),
-				y + Angles.trnsy(angle + 3 + 90 * i, radius),
-				x2 + Angles.trnsx(angle + 3 + 90 * i, radius2),
-				y2 + Angles.trnsy(angle + 3 + 90 * i, radius2),
-				false
-			);
-		}
-		
-		Lines.stroke(stroke, Tmp.c1.set(inColor).lerp(mxcol, mxcol.a));
-		Lines.arc(x, y, radius, 0.52f, angle + 90);
-		Lines.arc(x2, y2, radius2, 0.52f, angle - 90);
-		for(int i : Mathf.signs) {
-			Lines.line(
-				x + Angles.trnsx(angle + 1 + 90 * i, radius),
-				y + Angles.trnsy(angle + 1 + 90 * i, radius),
-				x2 + Angles.trnsx(angle + 1 + 90 * i, radius2),
-				y2 + Angles.trnsy(angle + 1 + 90 * i, radius2),
-				false
-			);
-		}
-		
-		float maxLen = 2 * dst + rad + rad2;
-		int divisions = Mathf.floor(maxLen/spacing);
-		
-		Draw.color(Tmp.c1.set(boltColor).lerp(Color.white, mxcol.a));
-		for(int i = 0; i < divisions; i++) {
-			float num = Mathf.mod(spin * spinScl + maxLen/divisions * i, maxLen);
-			
-			Vec2 res = Tmp.v1.setZero();
-			
-			if (num <= rad) {
-				res = Tmp.v1.trns(angle + 90f + num/rad * 180f, radius).add(x, y);
-			}
-			if (num > rad && num <= rad + dst) {
-				res = Tmp.v1.set(
-					x + Angles.trnsx(angle + 1f - 90f, radius),
-					y + Angles.trnsy(angle + 1f - 90f, radius)
-				).lerp(
-					x2 + Angles.trnsx(angle + 1f - 90f, radius2),
-					y2 + Angles.trnsy(angle + 1f - 90f, radius2),
-					(num - rad)/dst
-				);
-			}
-			
-			if (num > rad + dst && num <= rad + rad2 + dst) {
-				res = Tmp.v1.trns(angle - 90f + (num - (rad + dst))/rad2 * 180, radius2).add(x2, y2);
-			}
-			if (num > rad + rad2 + dst && num <= maxLen) {
-				res = Tmp.v1.set(
-					x2 + Angles.trnsx(angle + 1f + 90f, radius2),
-					y2 + Angles.trnsy(angle + 1f + 90f, radius2)
-				).lerp(
-					x + Angles.trnsx(angle + 1f + 90f, radius),
-					y + Angles.trnsy(angle + 1f + 90f, radius),
-					(num - (rad + rad2 + dst))/dst
-				);
-			}
-			Fill.circle(res.x, res.y, stroke);
-		}
-		
-		Draw.reset();
-		Draw.mixcol(mxcol, mxcol.a);
-	}
+//	public void drawBelt(float x, float y, float x2, float y2, float radius, float radius2, float spin) {
+//		float angle = Angles.angle(x, y, x2, y2);
+//		float dst = Tmp.v1.trns(angle + 90f, radius).add(x, y).dst(Tmp.v2.trns(angle + 90f, radius2).add(x2, y2));
+//		float rad = Mathf.PI * radius;
+//		float rad2 = Mathf.PI * radius2;
+//
+//		var mxcol = Draw.getMixColor();
+//
+//		Lines.stroke(stroke * 3, Tmp.c1.set(outlineColor).lerp(mxcol, mxcol.a));
+//		Lines.arc(x, y, radius, 0.52f, angle + 90);
+//		Lines.arc(x2, y2, radius2, 0.52f, angle - 90);
+//		for(int i : Mathf.signs) {
+//			Lines.line(
+//				x + Angles.trnsx(angle + 3 + 90 * i, radius),
+//				y + Angles.trnsy(angle + 3 + 90 * i, radius),
+//				x2 + Angles.trnsx(angle + 3 + 90 * i, radius2),
+//				y2 + Angles.trnsy(angle + 3 + 90 * i, radius2),
+//				false
+//			);
+//		}
+//
+//		Lines.stroke(stroke, Tmp.c1.set(inColor).lerp(mxcol, mxcol.a));
+//		Lines.arc(x, y, radius, 0.52f, angle + 90);
+//		Lines.arc(x2, y2, radius2, 0.52f, angle - 90);
+//		for(int i : Mathf.signs) {
+//			Lines.line(
+//				x + Angles.trnsx(angle + 1 + 90 * i, radius),
+//				y + Angles.trnsy(angle + 1 + 90 * i, radius),
+//				x2 + Angles.trnsx(angle + 1 + 90 * i, radius2),
+//				y2 + Angles.trnsy(angle + 1 + 90 * i, radius2),
+//				false
+//			);
+//		}
+//
+//		float maxLen = 2 * dst + rad + rad2;
+//		int divisions = Mathf.floor(maxLen/spacing);
+//
+//		Draw.color(Tmp.c1.set(boltColor).lerp(Color.white, mxcol.a));
+//		for(int i = 0; i < divisions; i++) {
+//			float num = Mathf.mod(spin * spinScl + maxLen/divisions * i, maxLen);
+//
+//			Vec2 res = Tmp.v1.setZero();
+//
+//			if (num <= rad) {
+//				res = Tmp.v1.trns(angle + 90f + num/rad * 180f, radius).add(x, y);
+//			}
+//			if (num > rad && num <= rad + dst) {
+//				res = Tmp.v1.set(
+//					x + Angles.trnsx(angle + 1f - 90f, radius),
+//					y + Angles.trnsy(angle + 1f - 90f, radius)
+//				).lerp(
+//					x2 + Angles.trnsx(angle + 1f - 90f, radius2),
+//					y2 + Angles.trnsy(angle + 1f - 90f, radius2),
+//					(num - rad)/dst
+//				);
+//			}
+//
+//			if (num > rad + dst && num <= rad + rad2 + dst) {
+//				res = Tmp.v1.trns(angle - 90f + (num - (rad + dst))/rad2 * 180, radius2).add(x2, y2);
+//			}
+//			if (num > rad + rad2 + dst && num <= maxLen) {
+//				res = Tmp.v1.set(
+//					x2 + Angles.trnsx(angle + 1f + 90f, radius2),
+//					y2 + Angles.trnsy(angle + 1f + 90f, radius2)
+//				).lerp(
+//					x + Angles.trnsx(angle + 1f + 90f, radius),
+//					y + Angles.trnsy(angle + 1f + 90f, radius),
+//					(num - (rad + rad2 + dst))/dst
+//				);
+//			}
+//			Fill.circle(res.x, res.y, stroke);
+//		}
+//
+//		Draw.reset();
+//		Draw.mixcol(mxcol, mxcol.a);
+//	}
 
 	@Override
 	public void drawOverlay(float x, float y, int rotation) {
@@ -154,7 +155,9 @@ public class AxleBridge extends AxleBlock {
 			});
 			
 			if (other[0] != null && other[0].block instanceof AxleBridge bridge) {
-				drawBelt(plan.drawx(), plan.drawy(), other[0].drawx(), other[0].drawy(), radius, bridge.radius, 0f);
+				Draws.palette(boltColor, outlineColor, inColor);
+				Draws.chainBelt(plan.drawx(), plan.drawy(), other[0].drawx(), other[0].drawy(), radius, bridge.radius, spacing, 0f);
+				Draw.color();
 				
 				Draw.rect(rotatorRegion, plan.drawx(), plan.drawy());
 				Draw.rect(bridge.rotatorRegion, other[0].drawx(), other[0].drawy());
@@ -232,9 +235,10 @@ public class AxleBridge extends AxleBlock {
 
 			if (getLink() != null) {
 				Draw.z(Layer.power);
-				drawBelt(x, y, getLink().x, getLink().y, radius, ((AxleBridge) getLink().block).radius, getRotation());
-				
-				
+				Draws.palette(boltColor, outlineColor, inColor);
+				Draws.chainBelt(x, y, getLink().x, getLink().y, radius, ((AxleBridge) getLink().block).radius, spacing, getRotation() * spinScl);
+				Draw.color();
+
 				float map = Mathf.map(
 					Mathf.mod(getRotation() * spinScl, Mathf.PI * radius * 2),
 					0f, Mathf.PI * radius * 2f,

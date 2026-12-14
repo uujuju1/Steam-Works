@@ -951,7 +951,9 @@ public class SWPower {
 			size = 3;
 
 			drawer = new DrawMulti(
-				new DrawRegion("-bottom"),
+				new DrawRegion() {{
+					name = "sw-bottom-3-flat";
+				}},
 				new DrawAxles() {{
 					rotationOverride = build -> {
 						ShaftTransmissionBuild b = ((ShaftTransmissionBuild) build);
@@ -959,7 +961,7 @@ public class SWPower {
 					};
 
 					for (Point2 offset : Geometry.d8edge) {
-						axles.add(Axles.halfBlock.position( 8f * offset.x, 10f * offset.y, -90f, 1f));
+						axles.add(Axles.block.position( 8f * offset.x, 8f * offset.y, -90f, 1f));
 					}
 				}},
 				new DrawAxles() {{
@@ -972,25 +974,19 @@ public class SWPower {
 						axles.add(Axles.halfBlock.position(10f * i, 0f, 0f, 1f));
 					}
 				}},
-				new DrawFacingLightRegion(),
-				new DrawAxles() {{
-					iconName = "sw-adjustable-gear-train-gear-icon";
-					SegmentedAxle gear = new SegmentedAxle("-gear") {{
-						pixelWidth = 16;
-						pixelHeight = 10;
-						segmentSides = new int[]{0, 2, 4, 6, 8};
+				new DrawRegion("-gear", -1f, true),
+				new DrawRotated(),
+				new DrawVariableChain() {{
+					layer = Layer.power;
+					rotation = 45f;
 
-						width = 4f;
-						minHeight = 16f;
-						height = 18f;
+					radiusMin = 2f;
+					radiusMax = 6f;
 
-						paletteLight = SWPal.axleLight;
-						paletteMedium = SWPal.axleMedium;
-						paletteDark = SWPal.axleDark;
-					}};
-					for (int i : Mathf.signs) {
-						axles.add(gear.position(4f * i, 0f, 0f, -1));
-					}
+					spacing = 6f * Mathf.sqrt2;
+					rollerSpacing = 4f;
+
+					points = 10;
 				}}
 			);
 
