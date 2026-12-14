@@ -5,23 +5,16 @@ import arc.struct.*;
 import arc.util.*;
 import com.squareup.javapoet.*;
 import com.sun.tools.javac.api.*;
-import com.sun.tools.javac.code.*;
-import com.sun.tools.javac.code.Attribute.*;
 import com.sun.tools.javac.model.*;
 import com.sun.tools.javac.processing.*;
 import mindustry.*;
-import sw.annotations.Annotations.AnnotationProxyMaker;
 
 import javax.annotation.processing.*;
 import javax.lang.model.*;
-import javax.lang.model.element.Modifier;
 import javax.lang.model.element.*;
 import javax.lang.model.type.*;
 import javax.tools.*;
 import java.io.*;
-import java.lang.Class;
-import java.lang.annotation.*;
-import java.lang.reflect.*;
 import java.util.*;
 import java.util.regex.*;
 
@@ -341,16 +334,16 @@ public abstract class BaseProcessor extends AbstractProcessor {
 		return type.equals("boolean") || type.equals("Boolean");
 	}
 
-	public static <A extends Annotation> A annotation(Element e, Class<A> annotation) {
-		try {
-			Method m = AnnoConstruct.class.getDeclaredMethod("getAttribute", Class.class);
-			m.setAccessible(true);
-			Compound compound = (Compound) m.invoke(e, annotation);
-			return compound == null ? null : AnnotationProxyMaker.generateAnnotation(compound, annotation);
-		} catch (Exception ex) {
-			throw new RuntimeException(ex);
-		}
-	}
+//	public static <A extends Annotation> A annotation(Element e, Class<A> annotation) {
+//		try {
+//			Method m = AnnoConstruct.class.getDeclaredMethod("getAttribute", Class.class);
+//			m.setAccessible(true);
+//			Compound compound = (Compound) m.invoke(e, annotation);
+//			return compound == null ? null : AnnotationProxyMaker.generateAnnotation(compound, annotation);
+//		} catch (Exception ex) {
+//			throw new RuntimeException(ex);
+//		}
+//	}
 
 	public TypeElement toType(Class<?> type) {
 		return elements.getTypeElement(type.getCanonicalName());

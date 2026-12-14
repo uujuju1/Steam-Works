@@ -1,29 +1,6 @@
 package sw.annotations;
 
-import arc.func.*;
-import com.sun.tools.javac.code.*;
-import com.sun.tools.javac.code.Attribute.Array;
-import com.sun.tools.javac.code.Attribute.Enum;
-import com.sun.tools.javac.code.Attribute.Error;
-import com.sun.tools.javac.code.Attribute.Visitor;
-import com.sun.tools.javac.code.Attribute.*;
-import com.sun.tools.javac.code.Scope.*;
-import com.sun.tools.javac.code.Type;
-import com.sun.tools.javac.code.Symbol.*;
-import com.sun.tools.javac.code.Type.ArrayType;
-import com.sun.tools.javac.util.List;
-import com.sun.tools.javac.util.Name;
-import com.sun.tools.javac.util.*;
-import sun.reflect.annotation.*;
-
-import javax.lang.model.element.*;
-import javax.lang.model.type.*;
-import java.lang.Class;
-import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.*;
-import java.lang.reflect.*;
-import java.util.*;
-import java.util.Map.Entry;
 
 /**
  * @author Liz
@@ -105,7 +82,8 @@ public class Annotations {
 	
 	//anuke's implementation of annotation proxy maker, to replace the broken one from oracle
 	//thanks, anuke
-	//damn you, oracle
+	//damn you, oracle TODO unused
+	/*
 	@SuppressWarnings({"unchecked"})
 	public static class AnnotationProxyMaker {
 		private final Compound anno;
@@ -338,4 +316,5 @@ public class Annotations {
 			}
 		}
 	}
+	 */
 }
