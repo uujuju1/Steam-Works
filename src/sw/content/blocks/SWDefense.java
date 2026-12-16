@@ -15,6 +15,7 @@ import mindustry.world.draw.*;
 import mindustry.world.meta.*;
 import sw.ai.*;
 import sw.content.*;
+import sw.graphics.*;
 import sw.type.*;
 import sw.world.blocks.defense.*;
 import sw.world.blocks.power.*;
@@ -30,6 +31,7 @@ public class SWDefense {
 		repairStation,
 		grindLamp, lavaLamp, lamparine,
 		phantomStation, repairer,
+		forceField,
 		ironWall, ironWallLarge, bloomWall, bloomWallLarge,
 		thoriumClump;
 
@@ -344,6 +346,51 @@ public class SWDefense {
 
 				allowedEdges = new int[][]{
 					new int[]{0, 6}
+				};
+			}};
+		}};
+
+		forceField = new ForceField("force-field") {{
+			requirements(Category.effect, BuildVisibility.shown, with());
+			size = 3;
+			scaledHealth = 160f;
+
+			consume(new ConsumeSpin() {{
+				minSpeed = maxSpeed = 50f / 10f;
+				efficiencyScale = Interp.one;
+			}});
+
+			drawer = new DrawMulti(
+				new DrawRegion() {{
+					name = "sw-bottom-3";
+				}},
+				new DrawAxles() {{
+					rotationOverride = DrawAxles.getSpin;
+					for (Point2 offset : Geometry.d4) axles.add(Axles.halfBlock.position(10f * offset.x, 10f * offset.y, offset.y == 0 ? 0f : -90f, 1f));
+				}},
+				new DrawRegion(),
+				new DrawParts() {{
+					parts.add(new RegionPart("-rotator") {{
+						moves.add(new PartMove(DrawParts.spin.loop(90f), 0, 0, 90f));
+					}});
+					parts.add(new RegionPart("-rotator") {{
+						color = SWPal.whiteClear;
+						colorTo = Color.white;
+
+						rotation = -90f;
+
+						progress = DrawParts.spin.loop(90f);
+
+						moves.add(new PartMove(DrawParts.spin.loop(90f), 0, 0, 90f));
+					}});
+				}}
+			);
+
+			spinConfig = new SpinConfig() {{
+				resistance = 100f / 600f;
+
+				allowedEdges = new int[][]{
+					new int[]{0, 3, 6, 9}
 				};
 			}};
 		}};
