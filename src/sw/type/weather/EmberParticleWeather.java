@@ -33,7 +33,7 @@ public class EmberParticleWeather extends SWWeather {
 		Tmp.r1.setCentered(Core.camera.position.x, Core.camera.position.y, Core.graphics.getWidth() / renderer.minScale(), Core.graphics.getHeight() / renderer.minScale());
 		Tmp.r1.grow(sizeMax * 1.5f);
 		Core.camera.bounds(Tmp.r2);
-		int total = (int)(Tmp.r1.area() / density * state.intensity);
+		int total = (int) Mathf.clamp(Tmp.r1.area() / density * state.intensity, 0, 15000);
 		
 		for(int i = 0; i < total; i++){
 			float scl = rand.random(0.5f, 1f);

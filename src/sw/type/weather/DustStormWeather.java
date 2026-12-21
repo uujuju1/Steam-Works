@@ -32,7 +32,8 @@ public class DustStormWeather extends Weather {
 		);
 		Tmp.r1.grow(sizeMax * 1.5f);
 		Core.camera.bounds(Tmp.r2);
-		int total = Mathf.round(Tmp.r1.area() / density * intensity);
+		// should fix for both stupid zoom and high-res screens
+		int total = Mathf.clamp(Mathf.round(Tmp.r1.area() / density * intensity), 0, 15000);
 
 		for(int i = 0; i < total; i++){
 			Draw.color(colors[rand.random(0, colors.length - 1)], opacity);
