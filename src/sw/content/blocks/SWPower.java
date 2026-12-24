@@ -27,6 +27,7 @@ import static mindustry.type.ItemStack.*;
 public class SWPower {
 	public static Block
 		handWheel, evaporator, waterWheel,
+		turbineIntake, turbineExhaust,
 		convectionTurbine, combustionEngine,
 		piston, crankshaft,
 	
@@ -180,6 +181,218 @@ public class SWPower {
 			
 			outputRotation = 2f;
 			outputRotationForce = 3.5f/600f;
+		}};
+
+		turbineIntake = new StackableGenericCrafter("turbine-intake") {{
+			requirements(Category.power, with(
+				SWItems.iron, 20,
+				SWItems.aluminium, 30,
+				Items.silicon, 15,
+				Items.graphite, 25
+			));
+			size = 3;
+			rotate = true;
+
+			connectSide = new boolean[]{false, false, true, false};
+			useNearbyEfficiency = true;
+			requireFacing = true;
+			updateEfficiency = true;
+			scaleLiquidConsumption = true;
+			speedScales = forceScales = true;
+			forceDrawStatus = true;
+			boost = 1;
+			minBoost = 0;
+			addBoost = true;
+
+			drawer = new DrawMulti(
+				new DrawRegion() {{
+					name = "sw-bottom-3";
+					layer = Layer.blockUnder;
+				}},
+				new DrawAxles() {{
+					rotationOverride = DrawAxles.getSpin;
+					layer = Layer.blockUnder;
+
+					axles.add(Axles.halfBlock.position(10f, 0f, 0f, 1f));
+					axles.add(Axles.quarterBlock.position(-11f, 0f, 0f, 1f));
+
+					Axle turbine = new SegmentedAxle() {{
+						name = "sw-turbine-axle";
+
+						pixelWidth = pixelHeight = 1;
+						angle = 360f / 12f * -0.5f;
+
+						width = 1f;
+						minHeight = 3.5f;
+						height = 16f;
+
+						segmentSides = new int[]{0, 2, 4, 6, 8, 10};
+
+						paletteLight = SWPal.axleLight;
+						paletteMedium = SWPal.axleMedium;
+						paletteDark = SWPal.axleDark;
+					}};
+
+					for (int i = 0; i < 7; i++) {
+						axles.add(turbine.position(7.5f + i * -3f, 0f, 0f, 1f));
+					}
+				}},
+				new DrawRotated("-blades") {{
+					layer = Layer.blockUnder;
+				}},
+				new DrawRotated(),
+				new DrawLight(Pal.darkFlame.cpy().a(0.35f), 16f) {{
+					length = 72f;
+					rotation = 180f;
+				}}
+			);
+
+			outputRotation = 25f / 10f;
+			outputRotationForce = 100f / 600f;
+			forceScales = true;
+
+			spinConfig = new SpinConfig() {{
+				resistance = 10f / 600f;
+
+				hasStaticTorque = false;
+
+				allowedEdges = new int[][]{
+					new int[]{0, 6},
+					new int[]{3, 9},
+					new int[]{6, 0},
+					new int[]{9, 3}
+				};
+			}};
+		}};
+		turbineExhaust = new AreaAttributeCrafter("turbine-exhaust") {{
+			requirements(Category.power, with(
+				SWItems.iron, 20,
+				SWItems.aluminium, 30,
+				Items.silicon, 15,
+				Items.graphite, 25
+			));
+			updateClipRadius(80f);
+			size = 3;
+			rotate = true;
+
+			((StackableGenericCrafter) turbineIntake).stackBlock = this;
+
+			areaRect = new Rect(0, 0, 15, 3);
+			ignoreAttribute = true;
+			scaleLiquidConsumption = true;
+			requireVisible = true;
+			baseEfficiency = 0f;
+			boostScale = 1/35f;
+			maxBoost = 1f;
+
+			craftTime = 180f;
+
+			consume(new ConsumeBuilding(b -> b.front() != null && b.front().block == turbineIntake && b.front().rotation == b.rotation));
+			consumeItem(SWItems.coke, 1);
+			consumeLiquids(LiquidStack.with(
+				Liquids.water, 4f / 60f
+			));
+
+			drawer = new DrawMulti(
+				new DrawRegion() {{
+					name = "sw-bottom-3";
+					layer = Layer.blockUnder;
+				}},
+				new DrawAxles() {{
+					rotationOverride = DrawAxles.getSpin;
+					layer = Layer.blockUnder;
+
+					axles.add(Axles.quarterBlock.position(11f, 0f, 0f, 1f));
+
+					for (int i = 0; i < 5; i++) {
+						int finalI = i;
+						axles.add(new SegmentedAxle() {{
+							name = "sw-turbine-axle";
+
+							pixelWidth = pixelHeight = 1;
+							x = 10.5f - 3f * finalI;
+							angle = 360f / 12f * -0.5f;
+
+							width = 1f;
+							minHeight = 3.5f;
+							height = 16f - Math.min(finalI * 2, 8f);
+
+							segmentSides = new int[]{0, 2, 4, 6, 8, 10};
+
+							paletteLight = SWPal.axleLight;
+							paletteMedium = SWPal.axleMedium;
+							paletteDark = SWPal.axleDark;
+						}});
+					}
+				}},
+				new DrawRotated("-blades") {{
+					layer = Layer.blockUnder;
+				}},
+				new DrawRotated(),
+				new DrawParticlesDirectional() {{
+					layer = Layer.blockUnder + 0.25f;
+
+					color = Color.gray;
+					opacityInterp = a -> Interp.circleOut.apply(1f - a);
+
+					x = -14f;
+					width = 11f * 8f;
+					height = 1.5f * 8f;
+					particleMoveInterp = Interp.pow2Out;
+
+					particles = 10;
+					particleTime = 70f;
+					particleSize = 4f;
+					particleSizeInterp = a -> Interp.exp10Out.apply(Mathf.slope(a));
+				}},
+				new DrawParticlesDirectional() {{
+					layer = Layer.blockUnder + 0.25f;
+					seedOffset = 1;
+
+					color = Pal.accent;
+					opacityInterp = a -> Interp.circleOut.apply(1f - a);
+					blending = Blending.additive;
+
+					x = -14f;
+					width = 11f * 8f;
+					height = 1.5f * 8f;
+					particleMoveInterp = Interp.pow2Out;
+
+					particles = 10;
+					particleTime = 50f;
+					particleSize = 4f;
+					particleSizeInterp = a -> Interp.exp10Out.apply(Mathf.slope(a));
+				}},
+				new DrawParticlesDirectional() {{
+					layer = Layer.blockUnder + 0.25f;
+					seedOffset = 2;
+
+					color = Pal.turretHeat;
+					opacityInterp = a -> Interp.circleOut.apply(1f - a);
+					blending = Blending.additive;
+
+					x = -14f;
+					width = 11f * 8f;
+					height = 1.5f * 8f;
+					particleMoveInterp = Interp.pow2Out;
+
+					particles = 10;
+					particleTime = 60f;
+					particleSize = 4f;
+					particleSizeInterp = a -> Interp.exp10Out.apply(Mathf.slope(a));
+				}}
+			);
+
+			spinConfig = new SpinConfig() {{
+				resistance = 10f / 600f;
+
+				allowedEdges = new int[][]{
+					new int[]{0},
+					new int[]{3},
+					new int[]{6},
+					new int[]{9}
+				};
+			}};
 		}};
 
 		convectionTurbine = new SWGenericCrafter("convection-turbine") {{

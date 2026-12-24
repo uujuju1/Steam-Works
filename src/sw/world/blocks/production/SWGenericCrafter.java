@@ -32,6 +32,10 @@ public class SWGenericCrafter extends AttributeCrafter {
 
 	public boolean forceDrawStatus = false;
 
+	/*
+	* ScaleLiquidConsumption makes it so that instead of the attribute boosting the craft time directly it boosts the efficiency instead
+	*/
+
 	public float outputRotation = -1;
 	public float outputRotationForce = 0;
 	public boolean speedScales = false;
@@ -220,18 +224,15 @@ public class SWGenericCrafter extends AttributeCrafter {
 
 		@Override
 		public void update() {
-			if ((this.timeScaleDuration -= Time.delta) <= 0.0F || !this.block.canOverdrive) {
-				this.timeScale = 1.0F;
+			timeScaleDuration -= Time.delta;
+			if (timeScaleDuration <= 0f || !canOverdrive) timeScale = 1f;
+			
+			if (!Vars.headless && ambientSound != Sounds.none && shouldAmbientSound()) {
+				Vars.control.sound.loop(ambientSound, this,ambientSoundVolume * ambientVolume(), ambientSoundPitch);
 			}
 			
-			if (!Vars.headless && this.block.ambientSound != Sounds.none && this.shouldAmbientSound()) {
-				Vars.control.sound.loop(this.block.ambientSound, this,this.block.ambientSoundVolume * this.ambientVolume(), ambientSoundPitch);
-			}
-			
-			this.updateConsumption();
-			if (this.enabled || !this.block.noUpdateDisabled) {
-				this.updateTile();
-			}
+			updateConsumption();
+			if (enabled || !noUpdateDisabled) updateTile();
 		}
 
 		@Override

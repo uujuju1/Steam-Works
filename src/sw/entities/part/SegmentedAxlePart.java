@@ -105,6 +105,8 @@ public class SegmentedAxlePart extends DrawPart {
 
 		Seq<Integer> drawOrder = new Seq<>();
 		for(int i : segmentSides) drawOrder.add(i);
+
+		drawOrder.sort(i -> -Mathf.sin(Mathf.degreesToRadians * (progress + 360f/sides * (i + 0.5f))));
 		
 		drawOrder.each(i -> -Mathf.sin(Mathf.degreesToRadians * (progress + 360f/sides * (i + 0.5f))) < 0, i -> drawSegment(drawX, drawY, drawRot + 90f, progress + i * 360f/sides));
 		if (filled) {

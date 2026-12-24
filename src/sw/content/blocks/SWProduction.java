@@ -650,45 +650,45 @@ public class SWProduction {
 			drawer = new DrawMulti(
 				new DrawRegion("-bottom"),
 				new DrawParticlesDirectional() {{
-					color = Color.valueOf("E3D8B6");
+					color = Color.valueOf("E3D8B6").a(0.6f);
+					opacityInterp = Interp.pow5Out;
 
-					reverse = true;
-					particleInterp = a -> Interp.pow2In.apply(1 - a);
-					particleSizeInterp = Interp.circleOut;
+					particleMoveInterp = Interp.pow2In;
+					particleSizeInterp = a -> 1f - Interp.circleIn.apply(a);
 					particles = 10;
-					particleLife = 280;
+					particleTime = 280;
 
 					x = 12;
-					particleRad = 16;
-					particleRadY = 8;
+					width = 32;
+					height = 16;
 				}},
 				new DrawParticlesDirectional() {{
 					seedOffset = 1;
-					color = Color.valueOf("E3D8B6");
+					color = Color.valueOf("E3D8B6").a(0.6f);
+					opacityInterp = Interp.pow5Out;
 
-					reverse = true;
-					particleInterp = a -> Interp.pow2In.apply(1 - a);
-					particleSizeInterp = Interp.circleOut;
+					particleMoveInterp = Interp.pow2In;
+					particleSizeInterp = a -> 1f - Interp.circleIn.apply(a);
 					particles = 10;
-					particleLife = 290;
+					particleTime = 290;
 
 					x = 16;
-					particleRad = 24;
-					particleRadY = 8;
+					width = 48;
+					height = 16;
 				}},
 				new DrawParticlesDirectional() {{
 					seedOffset = 2;
-					color = Color.valueOf("E3D8B6");
+					color = Color.valueOf("E3D8B6").a(0.6f);
+					opacityInterp = Interp.pow5Out;
 
-					reverse = true;
-					particleInterp = a -> Interp.pow2In.apply(1 - a);
-					particleSizeInterp = Interp.circleOut;
+					particleMoveInterp = Interp.pow2In;
+					particleSizeInterp = a -> 1f - Interp.circleIn.apply(a);
 					particles = 10;
-					particleLife = 300;
+					particleTime = 300;
 
 					x = 10;
-					particleRad = 20;
-					particleRadY = 8;
+					width = 40;
+					height = 16;
 				}},
 				new DrawAxles() {{
 					rotationOverride = DrawAxles.getSpin;

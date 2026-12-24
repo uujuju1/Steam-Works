@@ -70,10 +70,11 @@ public class StackableGenericCrafter extends SWGenericCrafter {
 			boostAmount = minBoost;
 			tiling = 0;
 			for(int i = 0; i < 4; i++) {
-				if (connectSide[(rotation + i) % 4]) {
+				int rot = (rotation + i) % 4;
+				if (connectSide[i]) {
 					Building nearby = nearby(
-						edges[i * size].x,
-						edges[i * size].y
+						edges[rot * size].x,
+						edges[rot * size].y
 					);
 
 					if (

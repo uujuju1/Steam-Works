@@ -56,6 +56,7 @@ public class SegmentedAxle extends Axle {
 
 		drawOrder.clear();
 		for(int i : segmentSides) drawOrder.add(i);
+		drawOrder.sort(i -> -Mathf.sin(Mathf.degreesToRadians * (angle + 360f/sides * (i + 0.5f))));
 
 		drawOrder.each(i -> -Mathf.sin(Mathf.degreesToRadians * (angle + 360f/sides * (i + 0.5f))) < 0, i -> drawSegment(x, y, rotation - 90f, angle + i * 360f/sides));
 		if (drawInner) {

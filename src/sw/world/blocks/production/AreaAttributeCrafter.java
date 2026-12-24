@@ -14,6 +14,7 @@ import mindustry.game.*;
 import mindustry.graphics.*;
 import mindustry.ui.*;
 import mindustry.world.*;
+import mindustry.world.consumers.*;
 import mindustry.world.meta.*;
 
 import static mindustry.Vars.*;
@@ -23,6 +24,8 @@ public class AreaAttributeCrafter extends SWGenericCrafter {
 
 	public boolean requireVisible;
 	public boolean drawTextOnArea = true;
+
+	public boolean ignoreAttribute = false;
 
 	protected int updateEfficiencyTimer = timers++;
 	protected float updateEfficiencyTime = 60f;
@@ -108,12 +111,23 @@ public class AreaAttributeCrafter extends SWGenericCrafter {
 
 		if (areaRect.x == 0 && areaRect.y == 0 && areaRect.width == size && areaRect.height == size) return;
 
+		Rect rect = tempArea(rotation);
+
 		Drawf.dashRect(
 			Pal.accent,
-			x + (Angles.trnsx(rotation * 90f, areaRect.x, areaRect.y) - areaRect.width / 2f) * Vars.tilesize,
-			y + (Angles.trnsy(rotation * 90f, areaRect.x, areaRect.y) - areaRect.height / 2f) * Vars.tilesize,
-			areaRect.width * Vars.tilesize,
-			areaRect.height * Vars.tilesize
+			x + (rect.x - rect.width / 2f) * Vars.tilesize,
+			y + (rect.y - rect.height / 2f) * Vars.tilesize,
+			rect.width * Vars.tilesize,
+			rect.height * Vars.tilesize
+		);
+	}
+
+	public Rect tempArea(int rotation) {
+		return Tmp.r1.set(
+			Angles.trnsx(rotation * 90f, areaRect.x, areaRect.y),
+			Angles.trnsy(rotation * 90f, areaRect.x, areaRect.y),
+			rotation % 2 == 0 ? areaRect.width : areaRect.height,
+			rotation % 2 == 0 ? areaRect.height : areaRect.width
 		);
 	}
 
@@ -125,7 +139,7 @@ public class AreaAttributeCrafter extends SWGenericCrafter {
 	}
 
 	@Override
-	public void setStats(){
+	public void setStats() {
 		super.setStats();
 
 		stats.remove(baseEfficiency <= 0.0001f ? Stat.tiles : Stat.affinities);
@@ -134,17 +148,23 @@ public class AreaAttributeCrafter extends SWGenericCrafter {
 
 	@Override
 	public float sumAttribute(Attribute attr, int x, int y) {
-		Point2 offset = new Point2((int) areaRect.x, (int) areaRect.y).rotate(rotation);
-		int offsetX = x - ((int) areaRect.width - 1) / 2 + (offset.x), offsetY = y - ((int) areaRect.height - 1) / 2 + (offset.y);
+		Rect rect = tempArea(rotation);
+//		Point2 offset = new Point2((int) areaRect.x, (int) areaRect.y).rotate(rotation);
+		int offsetX = x - ((int) rect.width - 1) / 2 + ((int) rect.x);
+		int offsetY = y - ((int) rect.height - 1) / 2 + ((int) rect.y);
 
 		float sum = 0;
 
-		for (int i = offsetX; i < offsetX + areaRect.width; i++) {
-			for (int j = offsetY; j < offsetY + areaRect.height; j++) {
+		for (int i = offsetX; i < offsetX + rect.width; i++) {
+			for (int j = offsetY; j < offsetY + rect.height; j++) {
 				Tile other = Vars.world.tile(i, j);
 
 				if (other != null && (!requireVisible || other.block() == Blocks.air || other.block() == this)) {
-					sum += other.floor().attributes.get(attr);
+					if (ignoreAttribute) {
+						sum += 1f;
+					} else {
+						sum += other.floor().attributes.get(attr);
+					}
 				}
 			}
 		}
@@ -153,6 +173,15 @@ public class AreaAttributeCrafter extends SWGenericCrafter {
 	}
 
 	public class AreaAttributeCrafterBuild extends SWGenericCrafterBuild {
+		@Override
+		public float efficiencyMultiplier() {
+			float mul = 1f;
+			if (consumerScaleEfficiency) for(Consume cons : nonOptionalConsumers) {
+				mul *= cons.efficiencyMultiplier(this);
+			}
+			return (hasAttribute ? super.efficiencyMultiplier() : (ignoreAttribute ? baseEfficiency + Math.min(maxBoost, boostScale * attrsum) : 1f)) * mul;
+		}
+
 		@Override
 		public void updateTile() {
 			AreaAttributeCrafter.this.rotation = rotation;
