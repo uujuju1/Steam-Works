@@ -5,6 +5,7 @@ import arc.struct.*;
 import mindustry.content.*;
 import mindustry.ctype.*;
 import mindustry.game.Objectives.*;
+import mindustry.type.*;
 
 import static arc.struct.Seq.*;
 import static mindustry.content.TechTree.*;
@@ -106,10 +107,11 @@ public class SWTechTree {
         node(combustionEngine, with(new OrObjective(new OnSector(caustics), new OnSector(bayOfEmbers))), () -> {
           node(piston, with(
             new Produce(steam),
-            new SectorComplete(flarePits)
+            new SectorComplete(bubbles)
           ), () -> node(crankshaft));
         });
         node(waterWheel, with(new OnSector(abandonedMaze)), () -> {
+          node(turbineIntake, with(new OnSector(bayOfEmbers)), () -> node(turbineExhaust, ItemStack.empty, Seq.with(), () -> {}));
           node(convectionTurbine, with(new OnSector(bayOfEmbers)), () -> {});
         });
         node(wireShaft, () -> {

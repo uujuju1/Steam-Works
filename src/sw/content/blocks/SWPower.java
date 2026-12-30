@@ -193,6 +193,10 @@ public class SWPower {
 			size = 3;
 			rotate = true;
 
+			ambientSound = Sounds.loopSmelter;
+			ambientSoundVolume = 0.03125f;
+			ambientSoundPitch = 5f;
+
 			connectSide = new boolean[]{false, false, true, false};
 			useNearbyEfficiency = true;
 			requireFacing = true;
@@ -274,6 +278,10 @@ public class SWPower {
 			updateClipRadius(80f);
 			size = 3;
 			rotate = true;
+
+			ambientSound = Sounds.loopMachine2;
+			ambientSoundVolume = 0.0625f;
+			ambientSoundPitch = 2f;
 
 			((StackableGenericCrafter) turbineIntake).stackBlock = this;
 

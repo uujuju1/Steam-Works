@@ -16,6 +16,7 @@ import mindustry.graphics.*;
 import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.blocks.production.*;
+import mindustry.world.consumers.*;
 import mindustry.world.draw.*;
 import mindustry.world.meta.*;
 import sw.content.*;
@@ -38,7 +39,7 @@ public class SWCrafting {
 		
 		crusher, blastFurnace, sieve, compressor,
 		constructionManifold, deconstructionManifold,
-		infusingBellow, flareStack, oilBoiler,
+		infusingBellow, flareStack, distillery, oilBoiler,
 		
 		burner, rte, coolingTower, churner;
 	
@@ -1351,6 +1352,53 @@ public class SWCrafting {
 					warmupCurve = Interp.one;
 				}},
 				new DrawLight(Pal.darkFlame.cpy().a(0.2f), 2.5f * 8f)
+			);
+		}};
+		distillery = new StackableGenericCrafter("distillery") {{
+			requirements(Category.crafting, with(
+				SWItems.iron, 120,
+				SWItems.aluminium, 120,
+				SWItems.bloom, 80,
+				Items.graphite, 100,
+				Items.silicon, 90
+			));
+			size = 3;
+
+			connectSide = new boolean[]{false, true, false, true};
+			minBoost = 0;
+			boost = 0.25f;
+			addBoost = true;
+
+			ambientSound = Sounds.loopExtract;
+
+			craftTime = 540f;
+			consumeItem(SWItems.coke, 1);
+			consumeLiquid(Liquids.oil, 100f / 180f);
+			consume(new Consume() {
+				@Override
+				public void apply(Block block) {
+					if(SWLiquids.slurry.id < block.liquidFilter.length) block.liquidFilter[SWLiquids.slurry.id] = true;
+					if(SWLiquids.gas.id < block.liquidFilter.length) block.liquidFilter[SWLiquids.gas.id] = true;
+				}
+			}).optional(true, false);
+			consume(new ConsumeBuilding(b -> ((StackableGenericCrafterBuild) b).tiling != 0));
+
+			liquidOutputDirections = new int[]{1, 3};
+			outputLiquids = LiquidStack.with(
+				SWLiquids.gas, 50f / 60f,
+				SWLiquids.slurry, 50f / 60f
+			);
+
+			drawer = new DrawMulti(
+				new DrawBitmask("-tiles", b -> {
+					int tiling = ((StackableGenericCrafterBuild) b).tiling;
+
+					return (tiling & 2) / 2 + (tiling & 8) / 4;
+				}) {{
+					tileWidth = 112;
+					tileHeight = 96;
+					layer = Layer.block + 0.01f;
+				}}
 			);
 		}};
 		oilBoiler = new StackableGenericCrafter("oil-boiler") {{
